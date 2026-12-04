@@ -2,7 +2,6 @@
 
 #include <cassert>
 #include <iostream>
-#include <stdexcept>
 
 int main() {
     SymbolTable symbols;
@@ -19,16 +18,10 @@ int main() {
     symbols.set("x", 25);
     assert(symbols.get("x") == 25);
 
-    // Verifica o erro ao consultar variável inexistente.
-    bool errorOccurred = false;
-
-    try {
-        symbols.get("y");
-    } catch (const std::runtime_error&) {
-        errorOccurred = true;
-    }
-
-    assert(errorOccurred);
+   // Verifica se variável inexistente recebe zero.
+    assert(!symbols.exists("y"));
+    assert(symbols.get("y") == 0);
+    assert(symbols.exists("y"));
 
     std::cout << "Todos os testes da tabela de simbolos passaram.\n";
 
