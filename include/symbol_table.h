@@ -8,7 +8,7 @@ class SymbolTable {
 public:
     void set(const std::string& name, int value);
 
-    int get(const std::string& name) const;
+    int get(const std::string& name);
 
     bool exists(const std::string& name) const;
 
