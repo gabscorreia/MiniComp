@@ -33,6 +33,10 @@ test: $(TARGET)
 				if printf '%s\n' '-5' | ./$(TARGET).exe "$$f" > /dev/null 2>&1; then \
 					echo "FALHOU (semântico): $$f"; status=1; \
 				fi ;; \
+                        *variavel_nao_inicializada.min) \
+                                if ! ./$(TARGET).exe "$$f" | grep -qx '0'; then \
+                                    echo "FALHOU (semântico): $$f"; status=1; \
+                                fi ;; \
 			*) \
 				if ./$(TARGET).exe "$$f" > /dev/null 2>&1; then \
 					echo "FALHOU (semântico): $$f"; status=1; \
