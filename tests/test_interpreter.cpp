@@ -82,10 +82,10 @@ int main() {
         "{ x = 10 % 3; write(x); }"
     ) == "1\n");
 
-    // Variável não inicializada.
-    assert(throwsRuntimeError(
-        "{ write(x); }"
-    ));
+     // Variável não inicializada recebe zero.
+     assert(runProgram(
+    "{ write(x); }"
+     ) == "0\n");
 
     // Divisão por zero.
     assert(throwsRuntimeError(
