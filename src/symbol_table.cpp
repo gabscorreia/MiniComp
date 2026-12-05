@@ -1,21 +1,11 @@
 #include "symbol_table.h"
 
-#include <stdexcept>
-
 void SymbolTable::set(const std::string& name, int value) {
     symbols_[name] = value;
 }
 
-int SymbolTable::get(const std::string& name) const {
-    auto it = symbols_.find(name);
-
-    if (it == symbols_.end()) {
-        throw std::runtime_error(
-            "Erro semântico: variável '" + name + "' não foi inicializada."
-        );
-    }
-
-    return it->second;
+int SymbolTable::get(const std::string& name) {
+    return symbols_[name];
 }
 
 bool SymbolTable::exists(const std::string& name) const {
