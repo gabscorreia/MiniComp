@@ -3,9 +3,10 @@
 #include <stdexcept>
 #include <istream>
 #include <ostream>
+#include <iostream>
 
-Interpreter::Interpreter(std::istream& input, std::ostream& output)
-    : input_(input), output_(output) {}
+Interpreter::Interpreter(std::istream& input, std::ostream& output, bool trace)
+    : input_(input), output_(output), trace_(trace) {}
 
 int Interpreter::evaluate(const Expr& expression) {
     if (const auto* number = dynamic_cast<const NumberExpr*>(&expression)) {
@@ -83,12 +84,18 @@ void Interpreter::execute(const Stmt& statement) {
         return;
     }
 
-    // Atribuição.
-    if (const auto* assignment = dynamic_cast<const AssignStmt*>(&statement)) {
-        const int value = evaluate(*assignment->value);
-        symbols_.set(assignment->name, value);
-        return;
+   // Atribuição.
+   if (const auto* assignment = dynamic_cast<const AssignStmt*>(&statement)) {
+    const int value = evaluate(*assignment->value);
+    symbols_.set(assignment->name, value);
+
+    if (trace_) {
+        std::cerr << "[TRACE] Atribuição: "
+                  << assignment->name << " = " << value << '\n';
     }
+
+    return;
+ }
 
     // Leitura.
     if (const auto* read = dynamic_cast<const ReadStmt*>(&statement)) {
