@@ -114,32 +114,66 @@ void Interpreter::execute(const Stmt& statement) {
         }
 
         symbols_.set(read->name, value);
-        return;
+
+        if (trace_) {
+        std::cerr << "[TRACE] Leitura: "
+              << read->name << " = " << value << '\n';
+     }
+
+      return;
+        
     }
 
     // Escrita.
     if (const auto* write = dynamic_cast<const WriteStmt*>(&statement)) {
-        output_ << evaluate(*write->value) << '\n';
-        return;
+    const int value = evaluate(*write->value);
+    output_ << value << '\n';
+
+    if (trace_) {
+        std::cerr << "[TRACE] Escrita: " << value << '\n';
     }
+
+    return;
+  }
 
     // Condicional.
     if (const auto* conditional = dynamic_cast<const IfStmt*>(&statement)) {
-        if (evaluate(*conditional->condition) != 0) {
-            executeBlock(*conditional->thenBlock);
-        } else if (conditional->elseBlock) {
-            executeBlock(*conditional->elseBlock);
-        }
-        return;
+    const int condition = evaluate(*conditional->condition);
+
+    if (trace_) {
+        std::cerr << "[TRACE] Condição do if: "
+                  << (condition != 0 ? "verdadeira" : "falsa") << '\n';
     }
+
+    if (condition != 0) {
+        executeBlock(*conditional->thenBlock);
+    } else if (conditional->elseBlock) {
+        executeBlock(*conditional->elseBlock);
+    }
+
+    return;
+ }
+    
 
     // Repetição.
     if (const auto* loop = dynamic_cast<const WhileStmt*>(&statement)) {
-        while (evaluate(*loop->condition) != 0) {
-            executeBlock(*loop->body);
+    while (true) {
+        const int condition = evaluate(*loop->condition);
+
+        if (trace_) {
+            std::cerr << "[TRACE] Condição do while: "
+                      << (condition != 0 ? "verdadeira" : "falsa") << '\n';
         }
-        return;
+
+        if (condition == 0) {
+            break;
+        }
+
+        executeBlock(*loop->body);
     }
+
+    return;
+ }
 
     throw std::runtime_error(
         "Erro de execução: comando desconhecido."
