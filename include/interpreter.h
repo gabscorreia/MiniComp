@@ -8,14 +8,15 @@
 
 class Interpreter {
 public:
-    Interpreter(std::istream& input, std::ostream& output);
-
+    Interpreter(std::istream& input, std::ostream& output, bool trace = false);
+    
     void interpret(const BlockStmt& program);
 
 private:
     SymbolTable symbols_;
     std::istream& input_;
     std::ostream& output_;
+    bool trace_;
 
     int evaluate(const Expr& expression);
 
