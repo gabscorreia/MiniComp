@@ -8,17 +8,20 @@
 #include <stdexcept>
 #include <string>
 
-int main(int argc, char* argv[]) {
+    int main(int argc, char* argv[]) {
     const bool checkOnly = (argc == 3 &&
                             std::string(argv[1]) == "--check");
 
-    if ((!checkOnly && argc != 2) ||
-        (checkOnly && argc != 3)) {
-        std::cerr << "Uso: mincomp [--check] <arquivo.min>\n";
+    const bool trace = (argc == 3 &&
+                        std::string(argv[1]) == "--trace");
+
+    if ((!checkOnly && !trace && argc != 2) ||
+        ((checkOnly || trace) && argc != 3)) {
+        std::cerr << "Uso: mincomp [--check | --trace] <arquivo.min>\n";
         return 1;
     }
 
-    const char* filename = checkOnly ? argv[2] : argv[1];
+    const char* filename = (checkOnly || trace) ? argv[2] : argv[1];
 
     std::ifstream input(filename);
 
@@ -80,7 +83,7 @@ int main(int argc, char* argv[]) {
         // Etapa 3: interpretação e execução.
         std::cout << "\nIniciando execução:\n";
 
-        Interpreter interpreter(std::cin, std::cout);
+        Interpreter interpreter(std::cin, std::cout, trace);
         interpreter.interpret(*ast);
 
         std::cout << "\nExecução concluída com sucesso.\n";
