@@ -1,0 +1,18 @@
+﻿Não terminal;Nome;FIRST;FOLLOW
+S;program;{;$
+K;block;{;i, r, w, f, e, h, }, $
+L;stmt_list;i, r, w, f, h, ε;}
+C;statement;i, r, w, f, h;i, r, w, f, h, }
+V;assignment;i;i, r, w, f, h, }
+R;read_stmt;r;i, r, w, f, h, }
+W;write_stmt;w;i, r, w, f, h, }
+I;if_stmt;f;i, r, w, f, h, }
+O;else_opt;e, ε;i, r, w, f, h, }
+H;while_stmt;h;i, r, w, f, h, }
+D;condition;i, n, (;)
+Q;relop;<, l, >, g, c, u;i, n, (
+E;expr;i, n, (;"<, l, >, g, c, u, ), ;"
+A;expr_tail;+, -, ε;"<, l, >, g, c, u, ), ;"
+T;term;i, n, (;"<, l, >, g, c, u, +, -, ), ;"
+B;term_tail;*, /, %, ε;"<, l, >, g, c, u, +, -, ), ;"
+F;factor;i, n, (;"<, l, >, g, c, u, +, -, *, /, %, ), ;"
