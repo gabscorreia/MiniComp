@@ -8,6 +8,10 @@ enum class TokenType {
     Identifier,
     Number,
 
+    KwProgram,
+    KwBegin,
+    KwEnd,
+    KwInt,
     KwRead,
     KwWrite,
     KwIf,
@@ -34,6 +38,9 @@ enum class TokenType {
     RightParen,
     LeftBrace,
     RightBrace,
+    Colon,
+    Comma,
+    Dot,
     Semicolon,
 
     EndOfFile

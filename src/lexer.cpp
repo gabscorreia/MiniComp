@@ -110,14 +110,18 @@ Token Lexer::scanToken() {
 
         const std::string lexeme = source_.substr(start, position_ - start);
         static const std::unordered_map<std::string, TokenType> keywords = {
-            {"read", TokenType::KwRead},
-            {"write", TokenType::KwWrite},
-            {"if", TokenType::KwIf},
-            {"then", TokenType::KwThen},
-            {"else", TokenType::KwElse},
-            {"while", TokenType::KwWhile},
-            {"do", TokenType::KwDo}
-        };
+         {"program", TokenType::KwProgram},
+         {"begin", TokenType::KwBegin},
+         {"end", TokenType::KwEnd},
+         {"int", TokenType::KwInt},
+         {"read", TokenType::KwRead},
+         {"write", TokenType::KwWrite},
+         {"if", TokenType::KwIf},
+         {"then", TokenType::KwThen},
+         {"else", TokenType::KwElse},
+         {"while", TokenType::KwWhile},
+         {"do", TokenType::KwDo}
+       };
 
         const auto found = keywords.find(lexeme);
         if (found != keywords.end()) {
@@ -143,6 +147,9 @@ Token Lexer::scanToken() {
         case '{': return makeToken(TokenType::LeftBrace, start, tokenLine, tokenColumn);
         case '}': return makeToken(TokenType::RightBrace, start, tokenLine, tokenColumn);
         case ';': return makeToken(TokenType::Semicolon, start, tokenLine, tokenColumn);
+        case ':': return makeToken(TokenType::Colon, start, tokenLine, tokenColumn);
+        case ',': return makeToken(TokenType::Comma, start, tokenLine, tokenColumn);
+        case '.': return makeToken(TokenType::Dot, start, tokenLine, tokenColumn);
 
         case '/':
             return makeToken(TokenType::Slash, start, tokenLine, tokenColumn);
@@ -188,6 +195,10 @@ const char* tokenTypeName(TokenType type) {
     switch (type) {
         case TokenType::Identifier: return "IDENTIFIER";
         case TokenType::Number: return "NUMBER";
+        case TokenType::KwProgram: return "PROGRAM";
+        case TokenType::KwBegin: return "BEGIN";
+        case TokenType::KwEnd: return "END";
+        case TokenType::KwInt: return "INT";        
         case TokenType::KwRead: return "READ";
         case TokenType::KwWrite: return "WRITE";
         case TokenType::KwIf: return "IF";
@@ -211,6 +222,9 @@ const char* tokenTypeName(TokenType type) {
         case TokenType::RightParen: return "RIGHT_PAREN";
         case TokenType::LeftBrace: return "LEFT_BRACE";
         case TokenType::RightBrace: return "RIGHT_BRACE";
+        case TokenType::Colon: return "COLON";
+        case TokenType::Comma: return "COMMA";
+        case TokenType::Dot: return "DOT";
         case TokenType::Semicolon: return "SEMICOLON";
         case TokenType::EndOfFile: return "EOF";
     }

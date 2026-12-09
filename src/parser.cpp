@@ -112,7 +112,34 @@ void Parser::synchronize() {
         advance();
     }
 }
+void Parser::consumeStatementEnd() {
+    if (check(TokenType::Semicolon)) {
+        advance();
+        return;
+    }
+
+    if (check(TokenType::RightBrace) ||
+        check(TokenType::KwEnd)) {
+        return;
+    }
+
+    syntaxError("esperado ';' ou fechamento do bloco");
+}
 std::unique_ptr<BlockStmt> Parser::parse() {
+    if (check(TokenType::KwProgram)) {
+        advance();
+
+        consume(TokenType::Identifier, "nome do programa");
+        consume(TokenType::Colon, "':'");
+
+        auto program = parseBlock();
+
+        consume(TokenType::Dot, "'.'");
+        consume(TokenType::EndOfFile, "fim do arquivo");
+
+        return program;
+    }
+
     auto program = parseBlock();
 
     consume(TokenType::EndOfFile, "fim do arquivo");
@@ -121,11 +148,21 @@ std::unique_ptr<BlockStmt> Parser::parse() {
 }
 
 std::unique_ptr<BlockStmt> Parser::parseBlock() {
-    consume(TokenType::LeftBrace, "'{'");
+    TokenType closingToken;
+
+    if (check(TokenType::LeftBrace)) {
+        advance();
+        closingToken = TokenType::RightBrace;
+    } else if (check(TokenType::KwBegin)) {
+        advance();
+        closingToken = TokenType::KwEnd;
+    } else {
+        syntaxError("esperado '{' ou 'begin'");
+    }
 
     auto block = std::make_unique<BlockStmt>();
 
-    while (!check(TokenType::RightBrace) &&
+    while (!check(closingToken) &&
            !check(TokenType::EndOfFile)) {
         try {
             auto statement = parseStatement();
@@ -145,10 +182,10 @@ std::unique_ptr<BlockStmt> Parser::parseBlock() {
             std::to_string(peek().line) +
             ", coluna " +
             std::to_string(peek().column) +
-            ": esperado '}', encontrado EOF"
+            ": fechamento de bloco esperado"
         );
     } else {
-        consume(TokenType::RightBrace, "'}'");
+        advance();
     }
 
     return block;
@@ -186,7 +223,7 @@ std::unique_ptr<Stmt> Parser::parseAssignment() {
 
     auto value = parseExpression();
 
-    consume(TokenType::Semicolon, "';'");
+    consumeStatementEnd();
 
     return std::make_unique<AssignStmt>(name, std::move(value));
 }
@@ -199,7 +236,7 @@ std::unique_ptr<Stmt> Parser::parseRead() {
         consume(TokenType::Identifier, "identificador").lexeme;
 
     consume(TokenType::RightParen, "')'");
-    consume(TokenType::Semicolon, "';'");
+    consumeStatementEnd();
 
     return std::make_unique<ReadStmt>(name);
 }
@@ -211,36 +248,26 @@ std::unique_ptr<Stmt> Parser::parseWrite() {
     auto value = parseExpression();
 
     consume(TokenType::RightParen, "')'");
-    consume(TokenType::Semicolon, "';'");
+    consumeStatementEnd();
 
     return std::make_unique<WriteStmt>(std::move(value));
 }
 
 std::unique_ptr<Stmt> Parser::parseIf() {
     consume(TokenType::KwIf, "'if'");
-    consume(TokenType::LeftParen, "'('");
 
-    std::unique_ptr<Expr> condition;
+    const bool parenthesized = check(TokenType::LeftParen);
 
-    try {
-        condition = parseCondition();
-    } catch (const std::runtime_error& error) {
-        errors_.push_back(error.what());
-
-        consume(TokenType::RightParen, "')'");
-        consume(TokenType::KwThen, "'then'");
-
-        parseBlock();
-
-        if (check(TokenType::KwElse)) {
-            advance();
-            parseBlock();
-        }
-
-        return nullptr;
+    if (parenthesized) {
+        advance();
     }
 
-    consume(TokenType::RightParen, "')'");
+    std::unique_ptr<Expr> condition = parseCondition();
+
+    if (parenthesized) {
+        consume(TokenType::RightParen, "')'");
+    }
+
     consume(TokenType::KwThen, "'then'");
 
     auto thenBlock = parseBlock();
@@ -251,6 +278,10 @@ std::unique_ptr<Stmt> Parser::parseIf() {
         elseBlock = parseBlock();
     }
 
+    if (check(TokenType::Semicolon)) {
+    advance();
+   }
+
     return std::make_unique<IfStmt>(
         std::move(condition),
         std::move(thenBlock),
@@ -260,27 +291,26 @@ std::unique_ptr<Stmt> Parser::parseIf() {
 
 std::unique_ptr<Stmt> Parser::parseWhile() {
     consume(TokenType::KwWhile, "'while'");
-    consume(TokenType::LeftParen, "'('");
 
-    std::unique_ptr<Expr> condition;
+    const bool parenthesized = check(TokenType::LeftParen);
 
-    try {
-        condition = parseCondition();
-    } catch (const std::runtime_error& error) {
-        errors_.push_back(error.what());
-
-        consume(TokenType::RightParen, "')'");
-        consume(TokenType::KwDo, "'do'");
-
-        parseBlock();
-
-        return nullptr;
+    if (parenthesized) {
+        advance();
     }
 
-    consume(TokenType::RightParen, "')'");
+    std::unique_ptr<Expr> condition = parseCondition();
+
+    if (parenthesized) {
+        consume(TokenType::RightParen, "')'");
+    }
+
     consume(TokenType::KwDo, "'do'");
 
     auto body = parseBlock();
+
+    if (check(TokenType::Semicolon)) {
+    advance();
+   }
 
     return std::make_unique<WhileStmt>(
         std::move(condition),

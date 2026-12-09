@@ -26,6 +26,8 @@ private:
     [[noreturn]] void syntaxError(const std::string& message) const;
 
     void synchronize();
+    
+    void consumeStatementEnd();
 
     std::unique_ptr<BlockStmt> parseBlock();
     std::unique_ptr<Stmt> parseStatement();
