@@ -1,0 +1,16 @@
+program teste:
+begin
+    a = 1;
+    if a < 2 then
+    begin
+        if a == 1 then
+        begin
+            write(100)
+        end
+        else
+        begin
+            write(200)
+        end
+    end;
+    write(300)
+end.

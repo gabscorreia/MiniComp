@@ -1,0 +1,14 @@
+program teste:
+begin
+    a = 10;
+    b = 20;
+    if a < b then
+    begin
+        write(a + b)
+    end;
+    while a < 12 do
+    begin
+        a = a + 1
+    end;
+    write(a)
+end.

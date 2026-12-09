@@ -1,0 +1,24 @@
+// Teste da sintaxe oficial
+program teste: // início do programa
+begin
+    a = 3; // atribuição
+    b = 3;
+
+    // Teste de igualdade
+    if a == b then
+    begin
+        write(1)
+    end;
+
+    // Teste de menor que
+    if a < 4 then
+    begin
+        write(2)
+    end;
+
+    // Teste de maior que
+    if b > 2 then
+    begin
+        write(3)
+    end
+end.
