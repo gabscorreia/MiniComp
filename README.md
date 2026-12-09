@@ -1,84 +1,126 @@
 # MiniComp — Compilador para a Linguagem MiniLang
 
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![C++17](https://img.shields.io/badge/C%2B%2B17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![GCC / G++](https://img.shields.io/badge/GCC%20%2F%20G%2B%2B-A42E2B?style=for-the-badge&logo=gnu&logoColor=white)
 ![Make](https://img.shields.io/badge/Make-427819?style=for-the-badge&logo=gnu&logoColor=white)
 ![JFLAP](https://img.shields.io/badge/JFLAP-2B5B84?style=for-the-badge)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
-## Visão Geral do Projeto
+## Visão Geral
 
-Este repositório contém o desenvolvimento do **MiniComp**, um compilador para a linguagem de programação hipotética **MiniLang**, implementado em **C++**. O objetivo principal é desenvolver um compilador funcional capaz de realizar o processamento e a interpretação de programas escritos em MiniLang, aplicando conceitos fundamentais de linguagens formais, teoria da computação e construção de compiladores.
+O **MiniComp** é um compilador e interpretador para a linguagem de programação hipotética **MiniLang**, desenvolvido em **C++** como atividade prática da disciplina de Compiladores.
 
-O projeto abrange as etapas de **análise léxica**, **análise sintática preditiva LL(1)**, **construção de Árvore Sintática Abstrata (AST)**, **gerenciamento de tabela de símbolos** e **interpretação semântica**, incluindo o tratamento de erros e a execução de comandos e expressões da linguagem.
+O projeto aplica conceitos fundamentais de linguagens formais e construção de compiladores, contemplando análise léxica, análise sintática, construção de Árvore Sintática Abstrata (AST), gerenciamento de tabela de símbolos e interpretação dos programas.
+
+O sistema recebe arquivos com código-fonte MiniLang, identifica seus elementos léxicos, verifica a estrutura sintática, constrói a AST e, quando não há erros sintáticos, executa as instruções.
 
 ## Arquitetura do Projeto
 
-O compilador foi estruturado em componentes integrados, responsáveis pelas diferentes etapas de processamento do código-fonte. O fluxo inicia com a identificação dos tokens, passa pela validação sintática e construção da AST, e finaliza com a interpretação semântica do programa:
+O processamento de um programa ocorre nas seguintes etapas:
 
 ```text
-                [ Código-Fonte MiniLang ]
-                            |
-                            v
-                  [ Analisador Léxico ]
-                            |
-                            v
-                       [ Tokens ]
-                            |
-                            v
-                [ Analisador Sintático ]
-                         [ LL(1) ]
-                            |
-                            v
-                [ Árvore Sintática Abstrata ]
-                          [ AST ]
-                            |
-                            v
-                   [ Tabela de Símbolos ]
-                            |
-                            v
-                     [ Interpretador ]
-                            |
-                            v
-                  [ Execução do Programa ]
-                            |
-                            v
-                    [ Saída / Resultados ]
+             [ Código-Fonte MiniLang ]
+                        |
+                        v
+               [ Analisador Léxico ]
+                        |
+                        v
+                    [ Tokens ]
+                        |
+                        v
+             [ Analisador Sintático ]
+                        |
+                        v
+            [ Árvore Sintática Abstrata ]
+                       [ AST ]
+                        |
+                        v
+               [ Tabela de Símbolos ]
+                        |
+                        v
+                 [ Interpretador ]
+                        |
+                        v
+              [ Execução do Programa ]
+                        |
+                        v
+                 [ Saída / Resultados ]
 ```
 
-### Componentes do Compilador
+### Componentes
 
-* **Analisador Léxico (Lexer):** responsável por reconhecer identificadores, números inteiros, palavras reservadas, operadores e delimitadores, descartando espaços em branco e comentários e identificando erros léxicos com indicação de posição.
-* **Analisador Sintático (Parser LL(1)):** responsável por verificar a estrutura gramatical do código-fonte por meio de análise sintática preditiva, utilizando os conjuntos FIRST e FOLLOW e a tabela de parsing LL(1).
-* **Árvore Sintática Abstrata (AST):** representa a estrutura hierárquica dos comandos e expressões reconhecidos pelo parser, servindo como base para a interpretação do programa.
-* **Tabela de Símbolos:** gerencia as variáveis globais da linguagem, armazenando identificadores e seus respectivos valores durante a execução.
-* **Interpretador:** percorre a AST e executa comandos de atribuição, leitura, escrita, estruturas condicionais `if-then-else`, laços `while-do` e expressões aritméticas e relacionais.
+* **Analisador Léxico (Lexer):** reconhece identificadores, números inteiros, palavras reservadas, operadores e delimitadores. Também identifica erros léxicos e suas posições.
+* **Analisador Sintático (Parser):** verifica a estrutura gramatical do código-fonte e constrói a representação sintática do programa.
+* **Árvore Sintática Abstrata (AST):** representa hierarquicamente os comandos e as expressões reconhecidos pelo analisador sintático.
+* **Tabela de Símbolos:** gerencia as variáveis e seus respectivos valores durante a execução.
+* **Interpretador:** percorre a AST e executa atribuições, operações aritméticas e relacionais, comandos de leitura e escrita, estruturas condicionais e laços de repetição.
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
-* Reconhecimento léxico de tokens.
-* Identificação e tratamento de erros léxicos.
-* Análise sintática preditiva LL(1).
+* Reconhecimento e identificação de tokens.
+* Tratamento de erros léxicos e sintáticos.
+* Análise sintática preditiva LL(1) na modelagem formal do projeto.
 * Construção de Árvore Sintática Abstrata (AST).
-* Gerenciamento de tabela de símbolos global.
-* Execução de expressões aritméticas e relacionais.
-* Processamento de comandos de atribuição, leitura e escrita.
-* Execução de estruturas condicionais e laços de repetição.
-* Tratamento de divisão por zero.
-* Rastreamento da execução do programa.
-* Validação por meio de casos de teste válidos e inválidos.
+* Gerenciamento de tabela de símbolos.
+* Operações aritméticas e relacionais.
+* Comandos de atribuição, leitura (`read`) e escrita (`write`).
+* Estruturas condicionais (`if`, `then` e `else`).
+* Laços de repetição (`while` e `do`).
+* Tratamento de divisão e módulo por zero.
+* Validação por meio de testes funcionais e semânticos.
+
+## Sintaxe da MiniLang
+
+A sintaxe oficial de programa utiliza a palavra reservada `program`, seguida pelo identificador, dois-pontos e bloco delimitado por `begin` e `end`. O programa termina com ponto final.
+
+Exemplo:
+
+```minilang
+program exemplo:
+begin
+    a = 10;
+    b = 20;
+
+    if a < b then
+    begin
+        write(a + b)
+    end;
+
+    while a < 12 do
+    begin
+        a = a + 1
+    end;
+
+    write(a)
+end.
+```
+
+### Comandos disponíveis
+
+| Comando | Descrição |
+| :--- | :--- |
+| `a = 10` | Atribuição de valores |
+| `read(a)` | Leitura de dados |
+| `write(a)` | Exibição de resultados |
+| `if ... then` | Estrutura condicional |
+| `else` | Alternativa da condicional |
+| `while ... do` | Estrutura de repetição |
+
+As instruções são separadas por ponto e vírgula (`;`). A última instrução de um bloco pode ser encerrada diretamente pelo delimitador do bloco.
+
+O compilador também preserva a compatibilidade com a estrutura anterior de blocos delimitados por chaves (`{}`).
 
 ## Tecnologias e Ferramentas
 
 | Tecnologia | Aplicação |
 | :--- | :--- |
-| **C++** | Implementação do compilador e interpretador |
+| **C++17** | Implementação do compilador e interpretador |
 | **GCC / G++** | Compilação do código-fonte |
-| **Make** | Automação da compilação |
+| **Make** | Automação da compilação e dos testes |
 | **JFLAP** | Modelagem de autômatos e gramáticas |
 | **Git / GitHub** | Versionamento e gerenciamento do código |
 
-## 📂 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```text
 MiniComp/
@@ -101,41 +143,74 @@ MiniComp/
 ├── tests/
 │   ├── valid/
 │   ├── invalid/
-│   └── results/
-│
-├── docs/
-│   ├── ESPECIFICACAO_MINILANG.md
-│   ├── grammar.md
-│   ├── first_follow.md
-│   └── report.md
-│
-├── jflap/
-│   ├── automata/
-│   └── grammar/
+│   └── semantic/
 │
 ├── Makefile
 ├── README.md
 └── .gitignore
 ```
 
+## Compilação e Execução
+
+### Pré-requisitos
+
+* Compilador GCC/G++ com suporte a C++17.
+* GNU Make.
+* Terminal compatível com os comandos do `Makefile`.
+
+### Executar os testes
+
+Na raiz do projeto, execute:
+
+```bash
+make clean
+make test
+```
+
+Esse comando realiza a limpeza dos executáveis anteriores, compila o projeto e executa os testes automatizados da tabela de símbolos e do interpretador.
+
+### Executar um programa MiniLang
+
+Após a compilação, execute:
+
+```bash
+./mincomp caminho/do/arquivo.min
+```
+
+Exemplo:
+
+```bash
+./mincomp tests/valid/teste_sintaxe_oficial.min
+```
+
+O programa realiza a análise léxica e sintática, apresenta a AST gerada e, se não houver erros sintáticos, inicia a interpretação.
+
+### Verificar sem executar
+
+Para realizar a análise léxica e sintática sem executar as instruções do programa, utilize:
+
+```bash
+./mincomp --check caminho/do/arquivo.min
+```
+
 ## Testes e Validação
 
-O compilador será validado por meio de programas de teste que abrangem diferentes construções da MiniLang, incluindo:
+O projeto possui testes organizados por finalidade:
 
-* Cálculo de fatorial.
-* Identificação do maior valor entre entradas.
-* Soma de valores até a leitura de zero.
-* Operações aritméticas e relacionais.
-* Estruturas condicionais e de repetição.
-* Identificação de erros léxicos e sintáticos.
-* Tratamento de divisão por zero.
+* **Valid:** programas que verificam construções válidas da linguagem.
+* **Invalid:** programas utilizados para verificar a identificação de erros.
+* **Semantic:** casos destinados à validação de situações semânticas, como divisão por zero, módulo por zero e entrada negativa.
+
+Também são realizados testes automatizados para verificar o funcionamento da tabela de símbolos e do interpretador.
 
 ## Documentação Técnica
 
-A documentação contempla a especificação formal da MiniLang, a definição dos tokens, a gramática livre de contexto, as transformações necessárias para obtenção de uma gramática LL(1), os conjuntos FIRST e FOLLOW, a tabela de parsing, os diagramas JFLAP, as decisões de implementação e os resultados dos testes.
+A documentação do projeto contempla a especificação da MiniLang, a definição dos elementos léxicos, a modelagem gramatical, os conjuntos FIRST e FOLLOW, a tabela preditiva, os autômatos desenvolvidos no JFLAP, as decisões de implementação e os resultados dos testes.
 
-## 🎯 Objetivo Acadêmico
+Os arquivos de modelagem formal documentam a etapa de elaboração da gramática. A implementação também recebeu adaptações para contemplar a sintaxe oficial da linguagem, preservando a compatibilidade com a estrutura anterior.
 
-Projeto desenvolvido como atividade prática da disciplina de **Compiladores**, com o objetivo de aplicar conceitos de linguagens formais, autômatos finitos, gramáticas livres de contexto, análise léxica e sintática, construção de árvores sintáticas abstratas e interpretação semântica.
+## Objetivo Acadêmico
 
-O desenvolvimento integra fundamentos teóricos e implementação prática de um compilador, adotando boas práticas de organização de código, documentação, testes e versionamento.
+O **MiniComp** foi desenvolvido como atividade prática da disciplina de **Compiladores**, com o objetivo de aplicar conceitos de linguagens formais, autômatos finitos, gramáticas livres de contexto, análise léxica e sintática, construção de árvores sintáticas abstratas, estruturas de dados e interpretação semântica.
+
+O projeto integra os fundamentos teóricos estudados na disciplina à implementação prática de um compilador, com organização modular, documentação técnica, testes e versionamento.
