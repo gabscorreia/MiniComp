@@ -55,11 +55,11 @@ O processamento de um programa ocorre nas seguintes etapas:
 * **Tabela de Símbolos:** gerencia as variáveis e seus respectivos valores durante a execução.
 * **Interpretador:** percorre a AST e executa atribuições, operações aritméticas e relacionais, comandos de leitura e escrita, estruturas condicionais e laços de repetição.
 
-## ⚙️ Funcionalidades
+## Funcionalidades
 
 * Reconhecimento e identificação de tokens.
 * Tratamento de erros léxicos e sintáticos.
-* Análise sintática preditiva LL(1) na modelagem formal do projeto.
+* Modelagem formal da gramática com abordagem LL(1), incluindo conjuntos FIRST e FOLLOW e tabela preditiva.
 * Construção de Árvore Sintática Abstrata (AST).
 * Gerenciamento de tabela de símbolos.
 * Operações aritméticas e relacionais.
@@ -108,7 +108,7 @@ end.
 
 As instruções são separadas por ponto e vírgula (`;`). A última instrução de um bloco pode ser encerrada diretamente pelo delimitador do bloco.
 
-O compilador também preserva a compatibilidade com a estrutura anterior de blocos delimitados por chaves (`{}`).
+Além da sintaxe oficial, o compilador mantém compatibilidade com a estrutura anterior de blocos delimitados por chaves (`{}`).
 
 ## Tecnologias e Ferramentas
 
@@ -158,16 +158,21 @@ MiniComp/
 * GNU Make.
 * Terminal compatível com os comandos do `Makefile`.
 
-### Executar os testes
+### Compilar o projeto
 
 Na raiz do projeto, execute:
 
 ```bash
-make clean
-make test
+make
 ```
 
-Esse comando realiza a limpeza dos executáveis anteriores, compila o projeto e executa os testes automatizados da tabela de símbolos e do interpretador.
+### Executar os testes
+
+Para limpar builds anteriores, recompilar e rodar os testes automatizados da tabela de símbolos e do interpretador:
+
+```bash
+make clean && make test
+```
 
 ### Executar um programa MiniLang
 
