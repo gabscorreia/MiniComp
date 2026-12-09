@@ -125,6 +125,7 @@ Além da sintaxe oficial, o compilador mantém compatibilidade com a estrutura a
 ```text
 MiniComp/
 │
+├── docs/
 ├── src/
 │   ├── main.cpp
 │   ├── lexer.cpp
@@ -140,6 +141,7 @@ MiniComp/
 │   ├── interpreter.h
 │   └── symbol_table.h
 │
+├── jflap/
 ├── tests/
 │   ├── valid/
 │   ├── invalid/
